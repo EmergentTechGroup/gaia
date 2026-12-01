@@ -1894,7 +1894,7 @@ registration or loopback redirect URI). Which authority a Microsoft connector
 signs in against is fixed by the connector itself (`microsoft` → `consumers`,
 `microsoft_work` → `organizations`) — to restrict `microsoft_work` to one
 Entra tenant, set its optional Directory (tenant) ID setup field instead of an
-environment variable; see [the Microsoft connector guide](/connectors/microsoft#migrating-from-gaia-microsoft-tenant).
+environment variable; see [the Microsoft connector guide](/connectors/microsoft#step-3-—-paste-the-client-id-into-gaia).
 
 [→ Connectors Guide](/connectors) · [→ Connectors SDK](/sdk/infrastructure/connectors)
 
@@ -2005,7 +2005,7 @@ gaia config set default_model Qwen3.6-35B-A3B-GGUF # persist a default model
 | `lemonade_env_url_ignored` | _(unset)_ | The `LEMONADE_BASE_URL` value GAIA's own server was chosen over in the Agent UI's setup. GAIA ignores that variable (and `LEMONADE_API_KEY`) while it still holds this value. `gaia config set lemonade_env_url_ignored ""` lets it apply again |
 | `undo_retention_days` | `7` | Days to keep the copies that let a turn's file changes be undone — see [Undo a turn](/guides/agent-ui/documents#undo-a-turn) |
 | `undo_max_mb` | `500` | Megabytes those copies may use; the oldest turns are removed first; the size limit never removes the newest |
-| `image_model` | _(unset = `SDXL-Turbo`)_ | The Lemonade model GAIA creates images with when a request names none — see [Settings → Image creation](/guides/agent-ui#settings) |
+| `image_model` | _(unset = `SDXL-Turbo`)_ | The Lemonade model GAIA creates images with when a request names none — see [Settings → Image creation](/guides/agent-ui/settings#image-creation) |
 | `image_size` | _(unset = auto)_ | `WIDTHxHEIGHT` for those images, or `auto` for the model's own default. Sizes differ per model, so set it to `auto` when you change `image_model` here (Settings and `/image` do that for you) |
 | `image_steps` | _(unset = auto)_ | Generation steps (1–100), or `auto` for the model's own default |
 | `project_context` | _(unset = auto)_ | Whether the agent puts a repository's `CLAUDE.md`, `AGENTS.md` and `.claude/skills` in its prompt: `full`, `off`, or `auto` to decide per model (Claude gets them, other models don't), after you trust the folder when asked. `GAIA_PROJECT_CONTEXT` overrides it — see [Project instructions and skills](/guides/project-map#project-instructions-and-skills) |
